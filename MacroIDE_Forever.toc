@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: MacroIDE: Forever
+## Notes: A code-editor style macro builder. Account and character macros in a folder tree.
+## Version: 0.9.0
+## SavedVariables: MacroIDEDB
+
+MacroIDE.lua
+Theme.lua
+Window.lua
+Minimap.lua
+Versions.lua
+Share.lua
+LibraryData.lua
+Library.lua
+Icons.lua
+Lint.lua
+Help.lua
