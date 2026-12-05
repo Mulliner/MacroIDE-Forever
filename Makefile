@@ -4,7 +4,8 @@
 #   make clean    remove build output
 #
 # Works on Linux/macOS (needs zip) and on Windows with GNU make
-# (uses cmd.exe and the tar.exe that ships with Windows 10 and 11).
+# (uses cmd.exe and the tar.exe that ships with Windows 10 and 11, called by
+# full path so Git's tar on PATH is not used by mistake).
 
 NAME  := MacroIDE_Forever
 BUILD := build
@@ -36,7 +37,8 @@ zip: check
 	@if exist $(ZIP) del /q $(ZIP)
 	@mkdir $(BUILD)\$(NAME)
 	@$(foreach f,$(FILES),copy /y $(f) $(BUILD)\$(NAME)\ >nul && )rem
-	@cd $(BUILD) && tar -a -cf ../$(ZIP) $(NAME)
+	@rem Use Windows' own tar by full path: Git's GNU tar is often earlier on PATH and writes a plain tar, not a zip.
+	@cd $(BUILD) && "%SystemRoot%\System32\tar.exe" -a -cf ../$(ZIP) $(NAME)
 	@rmdir /s /q $(BUILD)
 	@echo Built $(ZIP)
 

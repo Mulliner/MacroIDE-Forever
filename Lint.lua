@@ -381,24 +381,36 @@ local function Line(i)
     return t
 end
 
+local function LineHeight()
+    local m = Measurer()
+    m:SetText("Ag")
+    return m:GetStringHeight()
+end
+
+-- How many lines have a screen position we can trust: those above the first
+-- line that wraps. Below it, positions would be guesses.
+local function WrapLimit(text)
+    local avail = (ui.editBox:GetWidth() or 0) - 8
+    for idx, l in ipairs(text) do
+        if Width(l) > avail then return idx - 1 end
+    end
+    return #text
+end
+
+-- Shared with Hover.lua.
+ns.TextWidth, ns.LineHeight, ns.WrapLimit = Width, LineHeight, WrapLimit
+
 local function DrawUnderlines()
     for _, t in ipairs(lines) do t:Hide() end
     if not Enabled() or #L.diags == 0 or not state.selected then return end
     local ok = pcall(function()
         local edit = ui.editBox
-        local m = Measurer()
-        m:SetText("Ag")
-        local lh = m:GetStringHeight()
+        local lh = LineHeight()
         if not lh or lh < 4 then return end
-        local avail = (edit:GetWidth() or 0) - 8
         local plain = ns.Strip(edit:GetText())
         local text = {}
         for l in (plain .. "\n"):gmatch("(.-)\n") do text[#text + 1] = l end
-        -- Underlines are only placed above the first line that wraps; below it positions would be guesses.
-        local limit = #text
-        for idx, l in ipairs(text) do
-            if Width(l) > avail then limit = idx - 1 break end
-        end
+        local limit = WrapLimit(text)
         local n = 0
         for _, d in ipairs(L.diags) do
             if d.line <= limit then
