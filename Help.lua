@@ -46,8 +46,9 @@ pages[#pages + 1] = {
         .. Key("Completion:") .. " as you type, a list of suggestions appears for slash commands, conditions and spell names. Press " .. Key("Tab") .. " or " .. Key("Enter") .. " to accept, the arrow keys to move, and " .. Key("Esc") .. " to dismiss. Suggestions hide while you have text selected.\n\n"
         .. Key("Spell ranks:") .. " after a spell name, suggestions include the ranks you know, for example Mend Pet (Rank 1). This lets one macro cast a lower rank when you hold a key:\n"
         .. GREY .. "/cast [mod:ctrl] Mend Pet (Rank 1); Mend Pet|r\n\n"
+        .. Key("Descriptions:") .. " rest the mouse on a slash command, a condition such as mod:shift, or a target such as @mouseover, and a tooltip explains what it does. The same tooltip appears beside the selected suggestion and on the reference list.\n\n"
         .. Key("Saving:") .. " press " .. Key("Ctrl+S") .. " or the Save button. Macros are limited to 255 characters and names to 16.\n\n"
-        .. GREY .. "/mide plain turns highlighting off. /mide complete turns completion off or on.|r",
+        .. GREY .. "/mide plain turns highlighting off. /mide complete turns completion off or on. /mide hover turns editor descriptions off or on.|r",
 }
 
 pages[#pages + 1] = {

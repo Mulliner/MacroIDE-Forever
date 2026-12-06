@@ -1252,11 +1252,24 @@ local function ShowPopup()
     popup:Show()
     comp.shown = true
     SetCapture(true)
+    -- Describe the selected suggestion beside the list.
+    local it = comp.items[comp.sel]
+    local info = it and ns.Docs and ns.Docs.Lookup(it.kind, it.text)
+    if info then
+        ns.Docs.ShowTooltip(popup, "ANCHOR_NONE", info)
+        GameTooltip:ClearAllPoints()
+        GameTooltip:SetPoint("TOPLEFT", popup, "TOPRIGHT", 4, 0)
+    elseif ns.Docs then
+        ns.Docs.Hide(popup)
+    end
 end
 
 function HidePopup()
     comp.shown = false
-    if popup then popup:Hide() end
+    if popup then
+        popup:Hide()
+        if ns.Docs then ns.Docs.Hide(popup) end
+    end
     if not rep.key then SetCapture(false) end
 end
 
@@ -1595,6 +1608,14 @@ local function BuildReference(parent)
             else
                 InsertFromPanel(it)
             end
+        end)
+        row:SetScript("OnEnter", function(self)
+            local it = self.item
+            local info = it and not it.header and ns.Docs and ns.Docs.Lookup(it.kind, it.text)
+            if info then ns.Docs.ShowTooltip(self, "ANCHOR_LEFT", info) end
+        end)
+        row:SetScript("OnLeave", function(self)
+            if ns.Docs then ns.Docs.Hide(self) end
         end)
         panel.rows[i] = row
     end
@@ -1937,6 +1958,14 @@ ns.RefreshTree, ns.TrySelect, ns.Select, ns.UpdateUI, ns.MarkDirty = RefreshTree
 ns.Highlight, ns.Strip, ns.NewMacro, ns.DEFAULT_ICON, ns.MAX_BODY, ns.MAX_NAME = Highlight, Strip, NewMacro, DEFAULT_ICON, MAX_BODY, MAX_NAME
 ns.MAX_CHARACTER, ns.Collapsed = MAX_CHARACTER, Collapsed
 ns.RawToPlain, ns.PlainToRaw = RawToPlain, PlainToRaw
+ns.CONDITIONALS, ns.TARGETS = CONDITIONALS, TARGETS
+ns.IsPopupShown = function() return comp.shown end
+do
+    local list = {}
+    for w in pairs(FALLBACK_SLASH) do list[#list + 1] = w end
+    table.sort(list)
+    ns.FALLBACK_SLASH = list
+end
 
 -- What the syntax checker (Lint.lua) needs to know about the game.
 do
